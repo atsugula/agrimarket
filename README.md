@@ -5,7 +5,7 @@ Aplicación web académica para conectar pequeños productores agrícolas y cons
 ## Organización
 
 - `frontend/`: aplicación React, identidad visual recuperada de la maqueta y navegación.
-- `backend/`: API, persistencia SQLite y prueba de integración.
+- `backend/`: API, persistencia SQLite y pruebas de integración.
 - `docs/actividad-04/`: documento académico vigente.
 - `docs/diseno/`: referencia de diseño (no es otra aplicación en servicio).
 - `compose.yaml`: despliegue conjunto, con Nginx y volumen persistente.
@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Abrir http://localhost:5173. Swagger: http://127.0.0.1:8000/docs. Vite redirige `/api` al backend. Crear una cuenta de productor y publicar un producto; después, desde una cuenta de consumidor, solicitarlo y comprobar la respuesta del productor. La sesión se conserva en memoria, se pierde al recargar y caduca a las ocho horas; al salir se revoca en el servidor. Las solicitudes no descuentan inventario ni representan un pago.
+Abrir http://localhost:5173. Swagger: http://127.0.0.1:8000/docs. Vite redirige `/api` al backend. Crear una cuenta de productor y publicar un producto; después, desde una cuenta de consumidor, solicitarlo y comprobar la respuesta del productor. La sesión se conserva en memoria, se pierde al recargar y caduca a las ocho horas; al salir se revoca en el servidor. Una sesión vencida se descarta cuando el servidor devuelve 401. El inicio de sesión recupera el destino permitido. Las solicitudes no descuentan inventario ni representan un pago. Las nuevas solicitudes conservan el nombre y la unidad del producto al momento de su creación; la migración de solicitudes anteriores usa los valores disponibles en la base. El catálogo permite buscar por nombre o productor, sin distinguir tildes o mayúsculas.
 
 ## Despliegue unificado
 
@@ -44,4 +44,4 @@ Abrir http://127.0.0.1:8080, Swagger en `/docs`, esquema en `/openapi.json`. Ngi
 
 ## Verificación y próximos pasos
 
-Desde `backend/`, ejecutar `python -m pytest -q`. La prueba de integración pasó tras la reorganización. Se comprobó el análisis sintáctico del JSX; quedan pendientes el build con npm, la ejecución real de Compose, las pruebas de navegador, el contraste/accesibilidad y una revisión de seguridad antes del piloto. No se cambió el contrato de la API. Mantener el alcance: sin pagos, facturación, logística avanzada ni chat en tiempo real.
+Desde `backend/`, ejecutar `python -m pytest -q`. Cuatro pruebas del backend aprobaron localmente: ciclo completo, búsqueda y validación, historial y propiedad, migración compatible. Desde `frontend/`, ejecutar `npm test` (cuatro pruebas de lógica aprobaron sin dependencias externas) y `npm run build`. Se comprobó la sintaxis de JSX; no se pudo instalar npm por DNS, por lo que el build, Compose y el recorrido visual en navegador siguen pendientes. Swagger incluye modelos de respuesta y etiquetas por módulo. `/api/health` comprueba el acceso a SQLite. Los datos existentes se conservan mediante una migración aditiva; realizar un respaldo antes de actualizar una instalación real. Mantener el alcance: sin pagos, facturación, logística avanzada ni chat en tiempo real.

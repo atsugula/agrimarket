@@ -18,3 +18,15 @@ button:disabled {opacity:.65;cursor:wait;transform:none}
 [role=alert] {color:var(--red);padding:10px 0}
 #productos {scroll-margin-top:90px}
 @media(max-width:480px){.product-grid {grid-template-columns:1fr}.product-content {padding:16px}}
+
+/* Feedback and keyboard navigation, retaining the original palette. */
+#main:focus {outline:none}
+.results-count {margin:0 0 14px}
+.feedback {background:#eaf2e6;border:1px solid #c5d9bb;color:var(--forest-dark);border-radius:9px;padding:12px;margin:16px 0;overflow-wrap:anywhere}
+.request-filter {display:flex;align-items:center;gap:12px;margin:0 0 18px;font-weight:600}
+.request-filter select {padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink)}
+.stack-form .checkbox-label {display:flex;align-items:center;gap:10px}
+.producer-heading.form-card {scroll-margin-top:95px}
+.request-card .muted {margin-bottom:10px}
+.product-content .button {margin-top:5px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
