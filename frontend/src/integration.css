@@ -1,0 +1,20 @@
+/* Adaptaciones de la maqueta original a los componentes React. */
+#main {min-height:72vh}
+.product-content {padding:18px;display:grid;gap:7px}
+.product-content p,.product-content h3 {margin:0}
+.offer-price {color:var(--forest);font-size:18px;font-weight:800}
+.full {width:100%}
+.stack-form {display:grid;gap:12px;max-width:36rem}
+.stack-form label {display:grid;gap:6px;font-size:13px;font-weight:700}
+.stack-form input:not([type=checkbox]),.stack-form select,.stack-form textarea {width:100%}
+.stack-form input[type=checkbox] {width:18px;height:18px;accent-color:var(--forest)}
+.stack-form textarea {height:auto;min-height:90px;padding:12px;resize:vertical}
+.stack-form button {width:max-content;max-width:100%}
+.auth-card .stack-form button {width:100%}
+.card {border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:20px;overflow-wrap:anywhere}
+.request-card {margin:0 0 12px}
+.request-card h2 {font-size:22px}
+button:disabled {opacity:.65;cursor:wait;transform:none}
+[role=alert] {color:var(--red);padding:10px 0}
+#productos {scroll-margin-top:90px}
+@media(max-width:480px){.product-grid {grid-template-columns:1fr}.product-content {padding:16px}}
