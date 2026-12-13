@@ -1,7 +1,7 @@
 name: Verificar AgriMarket
 on:
   push:
-    branches: [main]
+    branches: [main, deploy/actividad-5]
   pull_request:
     branches: [main]
 permissions:
@@ -46,3 +46,43 @@ jobs:
         run: docker compose logs
       - if: always()
         run: docker compose down -v
+
+  postgres-cloud:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: agrimarket
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: agrimarket
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U agrimarket"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://agrimarket:test-only@localhost:5432/agrimarket
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+        working-directory: backend
+      - run: python -m pytest -q test_postgres.py
+        working-directory: backend
+      - run: docker build -f Dockerfile.render -t agrimarket-cloud .
+      - run: |
+          docker run -d --name agrimarket-cloud --network host -e DATABASE_URL="$TEST_DATABASE_URL" -e PORT=8090 agrimarket-cloud
+          curl --fail --retry 15 --retry-connrefused http://127.0.0.1:8090/api/health
+          curl --fail http://127.0.0.1:8090/productos/1 | grep 'id="root"'
+          curl --fail http://127.0.0.1:8090/openapi.json -o /tmp/cloud-openapi.json
+          curl --fail http://127.0.0.1:8090/api/products
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/api/unknown)" = 404
+      - if: failure()
+        run: docker logs agrimarket-cloud
+      - if: always()
+        run: docker rm -f agrimarket-cloud || true

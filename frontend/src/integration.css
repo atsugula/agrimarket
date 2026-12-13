@@ -30,3 +30,5 @@ button:disabled {opacity:.65;cursor:wait;transform:none}
 .request-card .muted {margin-bottom:10px}
 .product-content .button {margin-top:5px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.demo-banner{background:#f7f6ef;color:#174d3a;border-bottom:1px solid #d7edb1;padding:10px 16px;text-align:center;font-size:14px;font-weight:600;}

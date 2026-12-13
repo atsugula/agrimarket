@@ -35,6 +35,10 @@ def test_cycle(tmp_path,monkeypatch):
 import sqlite3
 import pytest
 
+@pytest.fixture(autouse=True)
+def sqlite_only(monkeypatch):
+    monkeypatch.setattr(main, 'DATABASE_URL', '')
+
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(main, 'DB', str(tmp_path/'test.db'))
